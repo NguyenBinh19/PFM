@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F9FB"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- Tiêu đề + nút quay lại -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_title"
+        android:padding="12dp">
+
+        <!-- Nút quay lại -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:background="@android:color/transparent"
+            android:src="@android:drawable/ic_menu_revert"
+            android:contentDescription="Quay lại"
+            android:padding="8dp"
+            app:tint="#4A148C" />
+
+        <!-- Tiêu đề căn giữa màn hình -->
+        <TextView
+            android:id="@+id/tvHistoryTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Lịch sử giao dịch"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#4A148C"
+            android:layout_centerInParent="true" />
+    </RelativeLayout>
+
+    <!-- Danh sách giao dịch -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvTransactions"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:scrollbars="vertical"
+        android:background="#FFFFFF" />
+
+
+
+    <!-- Template item cho ListView (dùng trong adapter) -->
+    <!-- Đây là layout mẫu cho từng item trong ListView -->
+    <!-- Bạn sẽ inflate phần này trong adapter bằng LayoutInflater.from(context).inflate(R.layout.activity_name, parent, false) và tìm đến phần tử con bằng id -->
+
+    <LinearLayout
+        android:id="@+id/itemTemplate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="12dp">
+
+            <!-- Nội dung giao dịch -->
+            <TextView
+                android:id="@+id/tvTransactionContent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mua đồ ăn"
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true" />
+
+            <!-- Thời gian tạo -->
+            <TextView
+                android:id="@+id/tvTransactionTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="13:00"
+                android:textSize="14sp"
+                android:textColor="#757575"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true" />
+        </RelativeLayout>
+    </LinearLayout>
+</LinearLayout>
